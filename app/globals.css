@@ -195,3 +195,19 @@ nav ul li {
 .style_section {
   padding-top: 3rem;
 }
+
+
+/* Body styles */
+body {
+  background: #ffffff;      /* white background */
+  color: #000000;           /* black text */
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 1200px container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;           /* center */
+  /* padding: 0 20px; */
+  padding-top: 10rem;          /* optional side padding */
+}

@@ -20,7 +20,7 @@ export default function Navbar() {
     `}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6">
-        
+
         {/* LOGO */}
         <a href="/" className={`transition-all duration-300 ${isShrunk ? "scale-90" : "scale-100"}`}>
           <img
@@ -73,15 +73,24 @@ export default function Navbar() {
         </nav>
 
         {/* ======== MOBILE HAMBURGER ======== */}
-        <button
+        {/* <button
           className="md:hidden text-3xl"
           onClick={() => setMobileMenu(!mobileMenu)}
         >
           ☰
+        </button> */}
+
+        {/* ======== MOBILE HAMBURGER ======== */}
+        <button
+          className="md:hidden text-3xl"
+          onClick={() => setMobileMenu(!mobileMenu)}
+        >
+          {mobileMenu ? "×" : "☰"}
         </button>
+
       </div>
 
-      {/* ======== MOBILE MENU ======== */}
+      {/* MOBILE MENU */}
       {mobileMenu && (
         <div className="md:hidden bg-white border-t shadow-md px-6 pb-4">
 
@@ -96,27 +105,32 @@ export default function Navbar() {
 
             {openDropdown && (
               <div className="pl-4 pb-2">
-                <Link href="/dry-van" className="block py-2">Dry Van</Link>
-                <Link href="/reefer" className="block py-2">Reefer</Link>
-                <Link href="/box-truck" className="block py-2">Box Truck</Link>
-                <Link href="/flat-bed" className="block py-2">Flat Bed</Link>
-                <Link href="/step-deck" className="block py-2">Step Deck</Link>
-                <Link href="/power-only" className="block py-2">Power Only</Link>
+                <Link href="/dry-van" className="block py-2" onClick={() => setMobileMenu(false)}>Dry Van</Link>
+                <Link href="/reefer" className="block py-2" onClick={() => setMobileMenu(false)}>Reefer</Link>
+                <Link href="/box-truck" className="block py-2" onClick={() => setMobileMenu(false)}>Box Truck</Link>
+                <Link href="/flat-bed" className="block py-2" onClick={() => setMobileMenu(false)}>Flat Bed</Link>
+                <Link href="/step-deck" className="block py-2" onClick={() => setMobileMenu(false)}>Step Deck</Link>
+                <Link href="/power-only" className="block py-2" onClick={() => setMobileMenu(false)}>Power Only</Link>
               </div>
             )}
           </div>
 
-          <a href="#testimonials" className="block py-3">Testimonials</a>
-          <a href="#what-to-do" className="block py-3">What We Do</a>
-          <a href="#keep-moving" className="block py-3">Keep Moving</a>
-          <a href="#faq" className="block py-3">FAQ</a>
-          <a href="#contact" className="block py-3">Contact</a>
+          {/* OTHER LINKS */}
+          <a href="#testimonials" className="block py-3" onClick={() => setMobileMenu(false)}>Testimonials</a>
+          <a href="#what-to-do" className="block py-3" onClick={() => setMobileMenu(false)}>What We Do</a>
+          <a href="#keep-moving" className="block py-3" onClick={() => setMobileMenu(false)}>Keep Moving</a>
+          <a href="#faq" className="block py-3" onClick={() => setMobileMenu(false)}>FAQ</a>
+          <a href="#contact" className="block py-3" onClick={() => setMobileMenu(false)}>Contact</a>
 
-          <button className="bg-blue-600 text-white w-full py-3 mt-2 rounded">
+          <button
+            className="bg-blue-600 text-white w-full py-3 mt-2 rounded"
+            onClick={() => setMobileMenu(false)}
+          >
             Set Up With Us
           </button>
         </div>
       )}
+
     </header>
   );
 }

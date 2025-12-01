@@ -37,7 +37,7 @@ export default function Reefer() {
   };
   return (
     <>
-    <section className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 py-10 px-4">
+    <section className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 py-10 px-4 mt-[150px]">
       {/* Left Content */}
       <div>
         <h2 className="text-3xl font-bold text-blue-700">
